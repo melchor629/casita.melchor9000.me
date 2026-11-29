@@ -1,7 +1,7 @@
 import type { Adapter, AdapterPayload } from 'oidc-provider'
 import { getClient } from '../queries/index.ts'
 
-export default class GraphQLClientAdapter implements Adapter {
+export default class OrmClientAdapter implements Adapter {
   /**
    * Finds the payload for the given element id
    *

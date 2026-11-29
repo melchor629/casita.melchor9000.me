@@ -33,7 +33,7 @@ const Application = ({ application }: ApplicationProps) => {
 
   return (
     <>
-      <Text size="h3">
+      <Text size="h2">
         Application&nbsp;
         {application.name}
       </Text>

@@ -5,7 +5,7 @@ import { errors, type Adapter, type Configuration, type JWKS } from 'oidc-provid
 import { cookieKeysOauth, jwksFilePath, publicUrl } from '../config.ts'
 import getApiResource from '../queries/api-resource/get-api-resource.ts'
 import getUser from '../queries/user/get-user.ts'
-import GraphQLClientAdapter from './graphql-client-adapter.ts'
+import OrmClientAdapter from './orm-client-adapter.ts'
 import RedisAdapter from './redis-adapter.ts'
 
 type OidcServerResponse = ServerResponse & {
@@ -36,7 +36,7 @@ const config: Configuration = {
   // store some information in expirable storage (redis)
   adapter: (name): Adapter => {
     if (name === 'Client') {
-      return new GraphQLClientAdapter()
+      return new OrmClientAdapter()
     }
 
     return new RedisAdapter(name)
