@@ -29,10 +29,21 @@ const typesWithDetails = Object.freeze([
  */
 const VocabularyResult = memo(function VocabularyResult({ result }: VocabularyComponentProps) {
   const [detailsOpen, setDetailsOpen] = useState(false)
+  const [detailsVisible, setDetailsVisible] = useState(false)
   const hasDetails = result.details || typesWithDetails.includes(result.type) || result.refs != null
 
   const detailsButtonClick = useCallback(() => {
     setDetailsOpen((v) => !v)
+  }, [])
+
+  const onDetailsVisible = useCallback(() => {
+    setDetailsOpen(true)
+    setDetailsVisible(true)
+  }, [])
+
+  const onDetailsHidden = useCallback(() => {
+    setDetailsOpen(false)
+    setDetailsVisible(false)
   }, [])
 
   return (
@@ -94,6 +105,8 @@ const VocabularyResult = memo(function VocabularyResult({ result }: VocabularyCo
           <Collapse
             className="-mt-1 min-w-full duration-500 aria-hidden:duration-500"
             show={detailsOpen}
+            onShow={onDetailsVisible}
+            onHidden={onDetailsHidden}
           >
             <div className="py-1">
               {result.type === 'verb' && <BasicVerbTable result={result} />}
@@ -102,7 +115,12 @@ const VocabularyResult = memo(function VocabularyResult({ result }: VocabularyCo
               {result.type === 'irregular-verb' && <InformalVerbTable result={result} />}
               {result.type === 'demonstrative' && <DemonstrativeTable result={result} />}
               {result.type === 'adjective' && <AdjectiveTable result={result} />}
-              {result.type === 'kanji' && <KanjiReadings result={result} />}
+              {result.type === 'kanji' && (
+                <KanjiReadings
+                  result={result}
+                  isOpen={detailsVisible}
+                />
+              )}
               {result.details && <Details result={result} />}
               {result.refs && <RefLinkStack result={result} />}
             </div>
