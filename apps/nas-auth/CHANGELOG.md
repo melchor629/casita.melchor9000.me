@@ -1,5 +1,13 @@
 # nas-auth
 
+## 3.3.15
+
+### Patch Changes
+
+- cf77578: Fix header size inconsistency in admin apps pages
+- Updated dependencies [fc687f8]
+  - @melchor629/nice-ssr@0.7.1
+
 ## 3.3.14
 
 ### Patch Changes

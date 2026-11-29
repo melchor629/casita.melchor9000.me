@@ -1,5 +1,11 @@
 # @melchor629/nice-ssr
 
+## 0.7.1
+
+### Patch Changes
+
+- fc687f8: Fix malformed file names for root layout and other related files
+
 ## 0.7.0
 
 ### Minor Changes

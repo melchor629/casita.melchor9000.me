@@ -1,5 +1,13 @@
 # ledefault
 
+## 0.4.10
+
+### Patch Changes
+
+- 211be4a: Add kanji draw stroke animation to kanji results.
+- Updated dependencies [fc687f8]
+  - @melchor629/nice-ssr@0.7.1
+
 ## 0.4.9
 
 ### Patch Changes

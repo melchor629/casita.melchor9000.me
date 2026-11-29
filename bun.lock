@@ -18,7 +18,7 @@
     },
     "apps/ledefault": {
       "name": "ledefault",
-      "version": "0.4.9",
+      "version": "0.4.10",
       "dependencies": {
         "@fastify/compress": "^9.3.0",
         "@fastify/helmet": "^13.2.0",
@@ -56,7 +56,7 @@
     },
     "apps/nas-auth": {
       "name": "nas-auth",
-      "version": "3.3.14",
+      "version": "3.3.15",
       "bin": {
         "nas-auth": "./src/index.ts",
         "nas-auth-generate-jwks": "./src/generate-keys.js",
@@ -253,7 +253,7 @@
     },
     "packages/nice-ssr": {
       "name": "@melchor629/nice-ssr",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "dependencies": {
         "@fastify/static": "^11.0.0",
         "astring": "^1.9.0",
