@@ -99,13 +99,17 @@ const niceSsrPlugin = (_: NiceSsrOptions = {}): Plugin => {
                     ? 'page'
                     : filePath.endsWith('route.ts')
                       ? 'route'
-                      : '_'
-              const pageName =
-                path
-                  .dirname(filePath)
-                  .replaceAll(/[[\]/]/g, '_')
-                  .replaceAll(/_+/g, '_')
-                  .replace(/_$/, '') || 'root-page'
+                      : filePath.endsWith('layout.tsx')
+                        ? 'layout'
+                        : '_'
+              let pageName = path
+                .dirname(filePath)
+                .replaceAll(/[[\]/]/g, '_')
+                .replaceAll(/_+/g, '_')
+                .replace(/_$/, '')
+              if (pageName === '.' || !pageName) {
+                pageName = '[root]'
+              }
               return `.p/pages/${pageName}.${type}.[hash].js`
             }
           }
