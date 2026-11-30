@@ -137,7 +137,8 @@ const kanaSpecials = {
   },
 }
 
-const hiraganaCharRows = [
+type CharRows = Array<Array<readonly [hiragana: string, latin: string]> | never[]>
+const hiraganaCharRows: CharRows = [
   ...kana.map((serie) => serie.map(([h, l]) => [h, l] as const)),
   [],
   [
@@ -145,7 +146,7 @@ const hiraganaCharRows = [
     [kanaSpecials.tsu[0], 'x2'] as const,
   ],
 ]
-const katakanaCharRows = [
+const katakanaCharRows: CharRows = [
   ...kana.map((serie) => serie.filter((r) => r.length === 3).map(([, l, k]) => [k, l] as const)),
   [],
   [

@@ -8,7 +8,7 @@ import {
   type TVExtendList,
 } from 'tailwind-variants/lite'
 
-export { clsx } from 'clsx/lite'
+export { clsx } from 'clsx'
 
 type DistributiveOmit<T, K extends keyof any> = T extends any ? Omit<T, K> : never
 
