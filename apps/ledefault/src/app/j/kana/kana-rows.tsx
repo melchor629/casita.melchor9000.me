@@ -4,7 +4,7 @@ import KanaCharacter from './kana-character'
 
 type KanaRowProps = Readonly<{
   addChar: (jpChar: string, latChar: string) => void
-  row: ReadonlyArray<readonly [jp: string, lat: string]>
+  row: ReadonlyArray<Readonly<{ jp: string; l: string; k: string }>>
 }>
 
 /**
@@ -13,12 +13,12 @@ type KanaRowProps = Readonly<{
 function KanaRow({ addChar, row }: KanaRowProps) {
   return (
     <div className="flex flex-row justify-center gap-2">
-      {row.map(([jp, lat]) => (
+      {row.map(({ jp, k, l }) => (
         <KanaCharacter
-          key={lat}
+          key={k}
           addChar={addChar}
           jp={jp}
-          lat={lat}
+          lat={l}
         />
       ))}
     </div>
@@ -41,7 +41,7 @@ const KanaRows = memo(function KanaRows({ addChar, mode }: KanaRowsProps) {
     <div className="flex flex-col flex-wrap gap-2 md:max-h-screen">
       {charRows.map((row, i) => (
         <KanaRow
-          key={row.length ? row[0][1] : `space-${charRows[i - 1][0][1]}`}
+          key={row.length ? row[0].k : `space-${charRows[i - 1][0].k}`}
           addChar={addChar}
           row={row}
         />

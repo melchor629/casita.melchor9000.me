@@ -137,21 +137,31 @@ const kanaSpecials = {
   },
 }
 
-type CharRows = Array<Array<readonly [hiragana: string, latin: string]> | never[]>
+type CharRows = Readonly<{ jp: string; l: string; k: string }>[][]
 const hiraganaCharRows: CharRows = [
-  ...kana.map((serie) => serie.map(([h, l]) => [h, l] as const)),
+  ...kana.map((serie) => serie.map(([h, l]) => ({ jp: h, l, k: l }))),
   [],
   [
-    ...Object.entries(kanaSpecials.ySeries).map(([lat, [h]]) => [h, lat] as const),
-    [kanaSpecials.tsu[0], 'x2'] as const,
+    ...Object.entries(kanaSpecials.ySeries).map(([lat, [h]]) => ({
+      jp: h,
+      l: lat,
+      k: `small:${lat}`,
+    })),
+    { jp: kanaSpecials.tsu[0], l: 'x2', k: 'x2' },
   ],
 ]
 const katakanaCharRows: CharRows = [
-  ...kana.map((serie) => serie.filter((r) => r.length === 3).map(([, l, k]) => [k, l] as const)),
+  ...kana.map((serie) =>
+    serie.filter((r) => r.length === 3).map(([, l, k]) => ({ jp: k, l, k: l })),
+  ),
   [],
   [
-    ...Object.entries(kanaSpecials.ySeries).map(([lat, [, k]]) => [k, lat] as const),
-    [kanaSpecials.tsu[1], 'x2'] as const,
+    ...Object.entries(kanaSpecials.ySeries).map(([lat, [, k]]) => ({
+      jp: k,
+      l: lat,
+      k: `small:${lat}`,
+    })),
+    { jp: kanaSpecials.tsu[1], l: 'x2', k: 'x2' },
   ],
 ]
 
