@@ -22,8 +22,8 @@
     "@melchor629/oxfmt-config": "^0.1.0",
     "@melchor629/oxlint-config": "^0.1.2",
     "@types/node": "^26.6.11",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "oxlint-tsgolint": "^7.0.2009",
     "turbo": "^2.11.13",
     "typescript": "^6.0.3"

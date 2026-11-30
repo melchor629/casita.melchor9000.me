@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@fastify/caching": "^9.0.6",
-    "@fastify/compress": "^9.3.0",
+    "@fastify/compress": "^9.3.1",
     "@fastify/cookie": "^11.1.5",
     "@fastify/formbody": "^9.0.2",
     "@fastify/middie": "^9.4.0",
@@ -56,7 +56,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "redis": "^6.4.0",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@melchor629/tsconfigs": "*",

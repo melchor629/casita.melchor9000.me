@@ -88,7 +88,7 @@ const mdOptions: MarkdownToJSX.Options = {
                 <span
                   className="jp-furi"
                   // oxlint-disable-next-line react/no-array-index-key
-                  key={match[0] + i}
+                  key={`${match[0]}:${i}`}
                 >
                   {match[0]}
                 </span>,

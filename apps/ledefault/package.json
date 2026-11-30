@@ -1,6 +1,6 @@
 {
   "name": "ledefault",
-  "version": "0.4.10",
+  "version": "0.4.11",
   "private": true,
   "type": "module",
   "sideEffects": false,
@@ -12,7 +12,7 @@
     "docker": "../../docker_build.sh"
   },
   "dependencies": {
-    "@fastify/compress": "^9.3.0",
+    "@fastify/compress": "^9.3.1",
     "@fastify/helmet": "^13.2.0",
     "@fastify/otel": "^1.0.2",
     "@fastify/static": "^11.0.0",

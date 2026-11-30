@@ -1,5 +1,12 @@
 # ledefault
 
+## 0.4.11
+
+### Patch Changes
+
+- c135c79: Fix small visual issues in jp page.
+- 1cfe254: Fix wrong row keys in jp page which may cause render issues.
+
 ## 0.4.10
 
 ### Patch Changes
